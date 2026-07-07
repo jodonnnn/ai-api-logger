@@ -1,0 +1,32 @@
+# ── Configuration ───────────────────────────────────────────────────────
+
+# The port the proxy listens on
+listen_port: 8091
+
+# Where to store logs (SQLite database path)
+database_path: "logs.db"
+
+# Providers to intercept and log. Set to [] to disable all logging
+# (proxy still forwards, just doesn't store)
+intercept:
+  - openai.com
+  - api.anthropic.com
+  - generativelanguage.googleapis.com
+  - api.mistral.ai
+  - api.groq.com
+
+# Optional: custom provider endpoint mappings
+# Maps a local path prefix to the real API URL
+custom_endpoints: {}
+
+  # Example: route /v1/anthropic to Anthropic's real endpoint
+  # "/v1/messages": "https://api.anthropic.com/v1/messages"
+
+# Optional: max request body size to log (bytes). Larger bodies get truncated.
+max_body_size: 1048576  # 1MB
+
+# Optional: redact these header names from logs (case-insensitive)
+redact_headers:
+  - authorization
+  - x-api-key
+  - api-key
